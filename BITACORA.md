@@ -237,3 +237,4 @@ Estas reglas las fijó el usuario y son la base del proyecto.
   6. Los pilares de la ideología nazi.
   7. El negocio del odio.
 - Al final de «POV clase media y pueblo alemán» se añadió: «Al final, el pueblo alemán compra la solución que le ofrecen los nazis para recuperar su calidad de vida».
+- Se cambió la introducción de «En qué se beneficiaban los nazis» por la frase del usuario: el odio servía para ganar votos y adhesión al partido y, ya en el poder, para tener un enemigo común permanente.
