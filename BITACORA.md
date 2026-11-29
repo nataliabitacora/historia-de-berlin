@@ -54,6 +54,7 @@ Estas reglas las fijó el usuario y son la base del proyecto.
 ### 5. Al terminar cada sesión
 1. Actualizar `cuaderno.html` y republicarlo en el mismo enlace.
 2. Añadir la sesión a esta bitácora: qué se añadió, qué se corrigió, qué quedó pendiente y qué se habló sin añadir.
+3. Ejecutar `./generar-web.sh`, hacer commit en español y subirlo a GitHub. El repositorio es https://github.com/nataliabitacora/historia-de-berlin y la web, https://nataliabitacora.github.io/historia-de-berlin/.
 
 ---
 
@@ -189,3 +190,8 @@ Estas reglas las fijó el usuario y son la base del proyecto.
 - Hay un menú fijo arriba y enlaces de anterior y siguiente al pie de cada periodo. Se navega con `#` en el enlace.
 - **«Estudiando ahora»:** apunta a II · Entreguerras, el último periodo trabajado.
 - No se ha cambiado ningún contenido. Solo se ha reorganizado.
+
+### Subido a GitHub
+- **Repositorio público:** https://github.com/nataliabitacora/historia-de-berlin
+- **Web en GitHub Pages:** https://nataliabitacora.github.io/historia-de-berlin/
+- `generar-web.sh` crea `index.html` a partir de `cuaderno.html`, añadiéndole la cabecera HTML que el artifact pone por su cuenta.
