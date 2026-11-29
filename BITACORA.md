@@ -195,3 +195,28 @@ Estas reglas las fijó el usuario y son la base del proyecto.
 - **Repositorio público:** https://github.com/nataliabitacora/historia-de-berlin
 - **Web en GitHub Pages:** https://nataliabitacora.github.io/historia-de-berlin/
 - `generar-web.sh` crea `index.html` a partir de `cuaderno.html`, añadiéndole la cabecera HTML que el artifact pone por su cuenta.
+
+### Contenido añadido
+**Periodo II · Entreguerras: nuevo apartado «La propaganda antisemita»**
+- Está después de la cronología y tiene dos partes: «El porqué» y «El cómo».
+- **El porqué**, con el texto del usuario ordenado en seis puntos:
+  1. Unas ideas que venían de antes: el movimiento *völkisch*, el Partido Obrero Alemán (1919) y el NSDAP (1920).
+  2. Un culpable para ganar votos: el armisticio y la banca internacional, según los nazis.
+  3. La clave: una respuesta simple a un problema complejo.
+  4. Los pilares de la ideología nazi: el nacionalismo con el *Lebensraum* y la lucha biológica entre razas.
+  5. Ya en el poder, un enemigo permanente: para echarle la culpa de todo, para justificar el totalitarismo y para justificar la guerra como autodefensa.
+  6. El negocio del odio: las expropiaciones y el rearme.
+- **El cómo** está vacío, con un aviso de que se verá en la próxima parte.
+
+### Correcciones hechas al escribir
+- El usuario lo llamó «propaganda judía». Se tituló «propaganda antisemita», porque era propaganda contra los judíos.
+- Los grupos antisemitas no eran del romanticismo en sí, que es de principios del siglo XIX. Eran del movimiento *völkisch*, posterior, que bebía del nacionalismo romántico.
+- Se escribió *Lebensraum*, no «Liebesraum».
+
+### Pendiente
+- Continuar con «El cómo»: las medidas graduales para deshumanizar a los judíos.
+- Sugerencias ofrecidas en el chat, sin añadir todavía:
+  1. Quién firmó en realidad el armisticio: Matthias Erzberger.
+  2. La multa de 1.000 millones de marcos tras la Noche de los Cristales Rotos.
+  3. La palabra «arianización».
+  4. Cómo se financió de verdad el rearme.

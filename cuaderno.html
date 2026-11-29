@@ -173,6 +173,23 @@ header { display: grid; gap: 20px; }
 .pager a b { font-family: var(--display); font-stretch: 85%; font-size: 20px; color: var(--c); line-height: 1.15; }
 .pager a:hover b { text-decoration: underline; }
 
+/* Apartado temático dentro de un periodo */
+.apartado { display: grid; gap: 28px; border-top: 2px solid var(--c); padding-top: 24px; }
+.ap-head { display: grid; gap: 10px; }
+.ap-head .label { color: var(--c); font-weight: 500; }
+.ap-head p { font-size: 18px; color: var(--ink-soft); }
+.ap-part { display: grid; gap: 4px; }
+.ap-part > .subblock-head { margin-bottom: 4px; }
+.reason { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 28px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.reason h4 { margin: 0; font-family: var(--display); font-stretch: 88%; font-size: 18px; line-height: 1.25; text-wrap: balance; }
+.reason > div { display: grid; gap: 10px; min-width: 0; }
+.reason p { font-size: 16px; }
+.reason ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; max-width: 65ch; }
+.reason li::marker { color: var(--c); }
+.reason.key-idea p { font-family: var(--display); font-stretch: 85%; font-weight: 700; font-size: clamp(22px, 3vw, 28px); line-height: 1.2; color: var(--c); max-width: 30ch; }
+.reason.key-idea p + p { font-family: var(--body); font-weight: 400; font-size: 16px; line-height: 1.6; color: var(--ink); max-width: 65ch; }
+@media (max-width: 640px) { .reason { grid-template-columns: 1fr; } }
+
 .empty { border: 1px dashed var(--rose); padding: 18px 20px; color: var(--ink-soft); font-size: 15px; font-style: italic; }
 .sheet .empty, .shelf .empty { border: 0; padding: 0; }
 .shelf .empty { padding-top: 14px; }
@@ -359,6 +376,69 @@ footer { font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--ru
       <li><time>09–10.11.1938</time><p><strong>La Noche de los Cristales Rotos.</strong> Los nazis organizan un pogromo en toda Alemania: queman sinagogas, destrozan comercios judíos (los cristales rotos que dan nombre a la noche) y envían a unos 30.000 hombres judíos a campos de concentración, muchos berlineses a Sachsenhausen. En Berlín, las SA incendian la Nueva Sinagoga de la Oranienburger Straße, pero el jefe de la comisaría del barrio, Wilhelm Krützfeld, echa a los asaltantes y hace que los bomberos apaguen el fuego.</p></li>
     </ol>
   </div>
+
+  <section class="apartado" aria-labelledby="h-propaganda">
+    <div class="ap-head">
+      <div class="label">Apartado</div>
+      <h2 id="h-propaganda">La propaganda antisemita</h2>
+      <p>Por qué los nazis convirtieron a los judíos en el chivo expiatorio de Alemania, y cómo los fueron deshumanizando poco a poco.</p>
+    </div>
+
+    <div class="ap-part">
+      <div class="subblock-head"><h3>El porqué</h3></div>
+
+      <div class="reason">
+        <h4>Unas ideas que venían de antes</h4>
+        <div><p>El antisemitismo no lo inventaron los nazis. Venía de los grupos ultranacionalistas del movimiento <em>völkisch</em> (de <em>Volk</em>, «pueblo»), que surge en el siglo XIX a partir del nacionalismo del romanticismo alemán. Soñaban con un pueblo alemán puro, unido por la sangre y la tierra, y veían a los judíos como extraños que lo corrompían. De esos círculos nace en 1919 el Partido Obrero Alemán, que en 1920 se convierte en el partido nazi (NSDAP).</p></div>
+      </div>
+
+      <div class="reason">
+        <h4>Un culpable para ganar votos</h4>
+        <div><p>Para avivar el ultranacionalismo y ganar votos, los nazis necesitaban un culpable. Según ellos, los judíos habían empujado a Alemania a firmar el armisticio de 1918 por intereses económicos: una Alemania derrotada dependería de los préstamos de las potencias extranjeras, y los judíos, a los que presentaban como los dueños de la banca y las finanzas internacionales, serían los que más se beneficiarían. Era su versión de la «puñalada por la espalda».</p></div>
+      </div>
+
+      <div class="reason key-idea">
+        <h4>La clave</h4>
+        <div>
+          <p>Una respuesta simple a un problema complejo.</p>
+          <p>Para mucha gente era más fácil aceptar que había un culpable que admitir la humillación de la derrota o entender unas causas económicas complejas. Con ese odio, los nazis ganaban votos y alimentaban su discurso ultranacionalista.</p>
+        </div>
+      </div>
+
+      <div class="reason">
+        <h4>Los pilares de la ideología nazi</h4>
+        <div>
+          <p>Dos ideas lo sostenían todo:</p>
+          <ul>
+            <li>El <strong>nacionalismo</strong> y la conquista del <em>Lebensraum</em>, el «espacio vital».</li>
+            <li>La <strong>lucha biológica entre razas</strong> por la supervivencia: la raza aria tenía que imponerse, y los judíos eran su enemigo racial.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reason">
+        <h4>Ya en el poder: un enemigo permanente</h4>
+        <div>
+          <p>Cuando llegan al poder en 1933, la propaganda antisemita no se detiene, porque a los nazis les interesa tener siempre un enemigo:</p>
+          <ul>
+            <li><strong>Para echarle la culpa de todo.</strong> Si algo iba mal, era culpa de los judíos, nunca de los nazis.</li>
+            <li><strong>Para justificar el totalitarismo.</strong> Con un enemigo tan poderoso, el país estaba en estado de emergencia. Así justificaban el fin de la democracia y la eliminación de los demás partidos, y la gente estaba más dispuesta a renunciar a sus libertades.</li>
+            <li><strong>Para justificar la guerra.</strong> Alemania se presentaba como una víctima rodeada de enemigos: judíos, capitalistas, comunistas… Esta narrativa hacía que la gente se uniera más en torno al nacionalismo y apoyara la guerra, vendida como <strong>autodefensa</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reason">
+        <h4>El negocio del odio</h4>
+        <div><p>Los nazis también se beneficiaban económicamente. Se quedaban con todo lo que expropiaban a los judíos, como negocios, casas y bienes, y usaban ese dinero en el rearme de Alemania.</p></div>
+      </div>
+    </div>
+
+    <div class="ap-part">
+      <div class="subblock-head"><h3>El cómo</h3><span class="mono">las medidas graduales para deshumanizarlos</span></div>
+      <p class="empty">Lo vemos en la próxima parte.</p>
+    </div>
+  </section>
   <div class="extras">
     <div class="sheet"><div class="label">Lugares a explorar</div><p class="empty">Sin lugares todavía.</p></div>
     <div class="sheet"><div class="label">Preguntas</div><p class="empty">Sin preguntas todavía.</p></div>
