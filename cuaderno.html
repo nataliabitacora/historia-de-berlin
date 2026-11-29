@@ -1,0 +1,476 @@
+<title>Historia de Berlín</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: web de archivo. Inicio con la barra de tiempo, personajes y biblioteca; una subpágina por periodo, navegación por #hash. */
+:root {
+  /* Paleta: índigo #52487C · rosa viejo #A57F80 · ciruela #46243A · frambuesa #AD5163 · lila #EBADE6 */
+  --paper: #f6eff3;
+  --sheet: #fcf8fb;
+  --ink: #46243a;
+  --ink-soft: #7a5866;
+  --rule: #e0cfd8;
+  --rose: #a57f80;
+  --mark: #ebade6;        /* lila: lo que estoy estudiando ahora */
+  --mark-ink: #46243a;
+  --p1: #52487c;          /* I · Antes de la IGM y Primera Guerra Mundial */
+  --p2: #7f4c70;          /* II · Entreguerras (mezcla de índigo y frambuesa) */
+  --p3: #ad5163;          /* III · Segunda Guerra Mundial */
+  --p4: #46243a;          /* IV · Guerra Fría */
+  --p5: #a57f80;          /* V · Actualidad */
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1f1119; --sheet: #2a1823; --ink: #f4e6ef; --ink-soft: #c6a8b6; --rule: #4a2f40; --rose: #a57f80;
+    --mark: #ebade6; --mark-ink: #46243a;
+    --p1: #7a6fb0; --p2: #a86a98; --p3: #c4667a; --p4: #8a5a78; --p5: #a57f80; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1f1119; --sheet: #2a1823; --ink: #f4e6ef; --ink-soft: #c6a8b6; --rule: #4a2f40; --rose: #a57f80;
+  --mark: #ebade6; --mark-ink: #46243a;
+  --p1: #7a6fb0; --p2: #a86a98; --p3: #c4667a; --p4: #8a5a78; --p5: #a57f80; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 32px 96px; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 80%; text-wrap: balance; margin: 0; line-height: 1.05; }
+h1 { font-size: clamp(44px, 9vw, 92px); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: clamp(30px, 5vw, 44px); font-weight: 700; }
+h3 { font-size: 20px; font-weight: 700; font-stretch: 90%; line-height: 1.2; }
+p { margin: 0; max-width: 65ch; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration-color: var(--ink-soft); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.p1 { --c: var(--p1); } .p2 { --c: var(--p2); } .p3 { --c: var(--p3); } .p4 { --c: var(--p4); } .p5 { --c: var(--p5); }
+
+/* Navegación */
+.topnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); max-width: 1040px; margin: 0 auto; }
+.topnav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.topnav li { flex: none; }
+.topnav a { display: block; padding: 12px 12px 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-decoration: none; color: var(--ink-soft); border-bottom: 3px solid transparent; white-space: nowrap; }
+.topnav a:hover { color: var(--ink); }
+.topnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--c, var(--ink)); }
+.topnav a.home { font-family: var(--display); font-stretch: 85%; font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: 0; padding-top: 10px; }
+
+/* Cabecera de inicio */
+header { display: grid; gap: 20px; }
+.lede { font-size: 20px; color: var(--ink-soft); max-width: 58ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.meta div { display: grid; gap: 2px; }
+.meta strong { font-family: var(--display); font-stretch: 85%; font-size: 18px; }
+
+/* Barra de tiempo general */
+.timeline { display: grid; gap: 14px; }
+.tl-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.seg { background: var(--c); color: #fff; padding: 14px 14px 12px; display: grid; gap: 6px; align-content: start; min-width: 0; text-decoration: none; min-height: 168px; transition: transform .15s ease; }
+.seg:hover { transform: translateY(-3px); }
+.seg .n { font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 30px; line-height: 1; opacity: .9; }
+.seg .r { font-family: var(--mono); font-size: 12px; opacity: .9; }
+.seg b { font-family: var(--display); font-stretch: 80%; font-size: 19px; line-height: 1.12; }
+.seg .count { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; opacity: .85; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.35); }
+.seg.now { outline: 3px solid var(--mark); outline-offset: 3px; }
+.seg .now-tag { justify-self: start; font-family: var(--mono); font-size: 11px; background: var(--mark); color: var(--mark-ink); padding: 0 6px; }
+.tl-note { font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .tl-track { grid-template-columns: 1fr; gap: 3px; }
+  .seg { min-height: 0; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
+  .seg .n { grid-row: span 3; font-size: 26px; }
+  .seg .count, .seg .now-tag { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .seg { transition: none; } .seg:hover { transform: none; } }
+
+/* Secciones de inicio */
+.section-head { display: grid; gap: 8px; margin-bottom: 20px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; }
+.person { display: grid; grid-template-columns: 6px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.person .spine, .book .spine { background: var(--c, var(--ink-soft)); }
+.person div, .book div { display: grid; gap: 2px; min-width: 0; }
+.person b { font-family: var(--display); font-stretch: 88%; font-size: 18px; line-height: 1.2; }
+.person span, .book span { font-size: 14px; color: var(--ink-soft); line-height: 1.4; }
+.person .mono, .book .mono { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.person a { text-decoration: none; }
+.person a:hover { text-decoration: underline; }
+
+.media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.media h3 { padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.shelf { display: grid; }
+.book { display: grid; grid-template-columns: 6px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.book b { font-family: var(--display); font-stretch: 88%; font-size: 17px; line-height: 1.2; }
+@media (max-width: 820px) { .media { grid-template-columns: 1fr; gap: 32px; } }
+
+.log { display: grid; }
+.entry { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--rule); }
+.entry .mono { font-size: 13px; color: var(--ink-soft); }
+.entry .mono b { display: block; font-family: var(--display); font-stretch: 85%; font-size: 22px; color: var(--ink); }
+@media (max-width: 560px) { .entry { grid-template-columns: 1fr; gap: 6px; } }
+
+/* Subpáginas de periodo */
+.period { display: grid; gap: 32px; }
+.p-head { display: grid; gap: 12px; border-top: 6px solid var(--c); padding-top: 20px; }
+.p-head .label { color: var(--c); font-weight: 500; }
+.p-head h1 { font-size: clamp(40px, 7.5vw, 76px); }
+.p-head p { color: var(--ink-soft); font-size: 18px; }
+.status { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 2px 8px; border: 1px solid var(--rule); color: var(--ink-soft); margin-left: 8px; vertical-align: middle; letter-spacing: 0.04em; text-transform: none; }
+.status.now { background: var(--mark); color: var(--mark-ink); border-color: var(--mark); }
+
+.chrono-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+.key i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--rule); }
+.key .k-berlin { background: var(--paper); }
+.key .k-eu { background: color-mix(in srgb, var(--rose) 13%, var(--paper)); border-color: var(--rose); }
+.stack { display: grid; gap: 16px; min-width: 0; }
+
+.chrono { list-style: none; margin: 0; padding: 0; display: grid; }
+.chrono li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.chrono li:first-child { border-top: 1px solid var(--rule); }
+.chrono time { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; color: var(--c); font-weight: 500; padding-top: 2px; }
+.chrono strong { font-weight: 600; }
+.chrono p { font-size: 16px; }
+.chrono li.eu { background: color-mix(in srgb, var(--rose) 13%, transparent); padding-inline: 12px; margin-inline: -12px; }
+.chrono li.eu p { color: var(--ink-soft); }
+.chrono li.eu strong { color: var(--ink); }
+.when { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.tag { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--rose); padding: 1px 6px; }
+@media (max-width: 480px) {
+  .chrono li { grid-template-columns: 1fr; gap: 2px; }
+  .when { flex-direction: row; align-items: center; }
+  .chrono li.eu { margin-inline: -8px; padding-inline: 8px; }
+}
+
+.subblock { display: grid; gap: 4px; margin-top: 28px; }
+.subblock-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-bottom: 8px; border-bottom: 2px solid var(--c); }
+.subblock-head h3 { font-size: 24px; }
+.subblock-head .mono { font-size: 13px; color: var(--c); }
+.subblock .chrono li:first-child { border-top: 0; }
+
+.extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 720px) { .extras { grid-template-columns: 1fr; } }
+.sheet { background: var(--sheet); border: 1px solid var(--rule); padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.sheet ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.sheet li { display: grid; gap: 1px; font-size: 15px; line-height: 1.45; }
+.sheet li b { font-family: var(--display); font-stretch: 90%; font-size: 16px; }
+.sheet li .mono { font-size: 12px; color: var(--ink-soft); }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--rule); padding-top: 20px; }
+.pager a { display: grid; gap: 2px; text-decoration: none; padding: 12px 0; min-width: 0; }
+.pager a:last-child { text-align: right; }
+.pager a b { font-family: var(--display); font-stretch: 85%; font-size: 20px; color: var(--c); line-height: 1.15; }
+.pager a:hover b { text-decoration: underline; }
+
+.empty { border: 1px dashed var(--rose); padding: 18px 20px; color: var(--ink-soft); font-size: 15px; font-style: italic; }
+.sheet .empty, .shelf .empty { border: 0; padding: 0; }
+.shelf .empty { padding-top: 14px; }
+footer { font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 16px; }
+</style>
+
+<nav class="topnav" aria-label="Secciones">
+  <ul>
+    <li><a class="home" href="#inicio" data-link="inicio">Historia de Berlín</a></li>
+    <li class="p1"><a href="#antes-y-primera-guerra" data-link="antes-y-primera-guerra">I · Hasta 1918</a></li>
+    <li class="p2"><a href="#entreguerras" data-link="entreguerras">II · Entreguerras</a></li>
+    <li class="p3"><a href="#segunda-guerra" data-link="segunda-guerra">III · Segunda Guerra</a></li>
+    <li class="p4"><a href="#guerra-fria" data-link="guerra-fria">IV · Guerra Fría</a></li>
+    <li class="p5"><a href="#actualidad" data-link="actualidad">V · Actualidad</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<!-- ═══════════════ INICIO ═══════════════ -->
+<main data-view="inicio" class="wrap" style="padding:0; max-width:none">
+
+<header>
+  <div class="label">Cuaderno de investigación personal · Berlín</div>
+  <h1>Historia de Berlín</h1>
+  <p class="lede">Lo que voy aprendiendo sobre la ciudad en la que vivo, en orden: desde sus orígenes hasta la Primera Guerra Mundial, el periodo de entreguerras, la Segunda Guerra Mundial, la Guerra Fría y la actualidad.</p>
+  <div class="meta">
+    <div><span class="label">Empezado</span><strong class="mono">13.11.2026</strong></div>
+    <div><span class="label">Sesiones</span><strong class="mono">2</strong></div>
+    <div><span class="label">Estudiando ahora</span><strong>II · Entreguerras</strong></div>
+    <div><span class="label">Libros leídos</span><strong class="mono">0</strong></div>
+  </div>
+</header>
+
+<section class="timeline" aria-label="Barra de tiempo">
+  <div class="label">Barra de tiempo · s. XIII → hoy</div>
+  <div class="tl-track">
+    <a class="seg p1" href="#antes-y-primera-guerra"><span class="n">I</span><span class="r">s. XIII–1918</span><b>Antes de la Primera Guerra y Primera Guerra Mundial</b><span class="count" data-count="antes-y-primera-guerra">28 entradas</span></a>
+    <a class="seg p2 now" href="#entreguerras"><span class="n">II</span><span class="r">1918–1939</span><b>Periodo de entreguerras</b><span class="now-tag">estoy aquí</span><span class="count" data-count="entreguerras">13 entradas</span></a>
+    <a class="seg p3" href="#segunda-guerra"><span class="n">III</span><span class="r">1939–1945</span><b>Segunda Guerra Mundial</b><span class="count" data-count="segunda-guerra">Sin entradas todavía</span></a>
+    <a class="seg p4" href="#guerra-fria"><span class="n">IV</span><span class="r">1945–1989</span><b>Guerra Fría</b><span class="count" data-count="guerra-fria">2 entradas</span></a>
+    <a class="seg p5" href="#actualidad"><span class="n">V</span><span class="r">1989–hoy</span><b>Actualidad</b><span class="count" data-count="actualidad">5 entradas</span></a>
+  </div>
+  <p class="tl-note">Cada periodo tiene su propia página con la cronología, los lugares a explorar y las preguntas.</p>
+</section>
+
+<section aria-labelledby="h-personajes">
+  <div class="section-head">
+    <div class="label">Para investigar</div>
+    <h2 id="h-personajes">Personajes</h2>
+  </div>
+  <div class="people">
+    <div class="person p1"><i class="spine"></i><div><a class="mono" href="#antes-y-primera-guerra">I · Hasta 1918</a><b>Federico II el Grande</b><span>1712–1786. El rey artista.</span></div></div>
+    <div class="person p1"><i class="spine"></i><div><a class="mono" href="#antes-y-primera-guerra">I · Hasta 1918</a><b>Karl Friedrich Schinkel</b><span>1781–1841. El arquitecto de las columnas.</span></div></div>
+    <div class="person p1"><i class="spine"></i><div><a class="mono" href="#antes-y-primera-guerra">I · Hasta 1918</a><b>Otto von Bismarck</b><span>1815–1898. El canciller que dirigió la unificación de 1871.</span></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-biblio">
+  <div class="section-head">
+    <div class="label">Biblioteca y filmoteca</div>
+    <h2 id="h-biblio">Libros, películas y series</h2>
+    <div class="legend"><span class="p1"><i></i>I · Hasta 1918</span><span class="p2"><i></i>II · Entreguerras</span><span class="p3"><i></i>III · Segunda Guerra Mundial</span><span class="p4"><i></i>IV · Guerra Fría</span><span class="p5"><i></i>V · Actualidad</span></div>
+  </div>
+  <div class="media">
+    <div class="stack">
+      <h3>Libros</h3>
+      <div class="shelf">
+        <div class="book p3"><i class="spine"></i><div><span class="mono">Ensayo · Segunda Guerra Mundial</span><b>El eterno retorno del fascismo</b><span>Rob Riemen, 2010.</span></div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <h3>Películas</h3>
+      <div class="shelf">
+        <div class="book p3"><i class="spine"></i><div><span class="mono">Segunda Guerra Mundial</span><b>La lista de Schindler</b><span>Steven Spielberg, 1993.</span></div></div>
+        <div class="book p4"><i class="spine"></i><div><span class="mono">Guerra Fría</span><b>El puente de los espías</b><span>Steven Spielberg, 2015. Con Tom Hanks.</span></div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <h3>Series</h3>
+      <div class="shelf">
+        <p class="empty">Sin series todavía.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-diario">
+  <div class="section-head">
+    <div class="label">Diario de sesiones</div>
+    <h2 id="h-diario">Lo que hemos hecho</h2>
+  </div>
+  <div class="log">
+    <article class="entry">
+      <div class="mono"><b>Sesión 2</b>29.11.2026</div>
+      <div><p><strong>El cuaderno se convierte en web.</strong> Una página de inicio con la barra de tiempo, los personajes y la biblioteca, y una página para cada uno de los cinco periodos.</p></div>
+    </article>
+    <article class="entry">
+      <div class="mono"><b>Sesión 1</b>13.11.2026</div>
+      <div><p><strong>Arranque del proyecto.</strong> Creamos el cuaderno y su estructura.</p></div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════ I · HASTA 1918 ═══════════════ -->
+<main data-view="antes-y-primera-guerra" class="period p1" hidden>
+  <div class="p-head">
+    <div class="label">Periodo I · s. XIII–1918</div>
+    <h1>Antes de la Primera Guerra y Primera Guerra Mundial</h1>
+    <p>Del pueblo de pescadores a la caída del Imperio.</p>
+  </div>
+  <div class="stack">
+    <div class="chrono-head"><div class="label">Cronología</div><div class="key"><span><i class="k-berlin"></i>Berlín</span><span><i class="k-eu"></i>Historia de Europa y del mundo</span></div></div>
+    <ol class="chrono">
+      <li><time>s. XIII</time><p><strong>Un pueblo de pescadores.</strong> Berlín nace como dos pequeños asentamientos de pescadores a orillas del Spree: Cölln, en la isla, y Berlín, en la orilla de enfrente. Cölln aparece por primera vez en un documento en 1237. El barrio más antiguo es el Nikolaiviertel, con la iglesia de San Nicolás, de hacia 1230.</p></li>
+      <li><time>1443</time><p><strong>El palacio real.</strong> Los Hohenzollern construyen su palacio en la isla del Spree, junto a la actual Isla de los Museos.</p></li>
+      <li><time>1640–1688</time><p><strong>Tolerancia para repoblar.</strong> La Guerra de los Treinta Años (1618–1648) deja la ciudad arrasada y medio vacía. Para repoblarla, el Gran Elector Federico Guillermo ofrece tolerancia religiosa a quien quiera venir, sea cual sea su religión. Llegan muchos, sobre todo personas rechazadas por su fe en sus ciudades, como los hugonotes franceses (Edicto de Potsdam, 1685): hacia 1700, uno de cada cinco berlineses era hugonote. En 1671 también acoge a 50 familias judías expulsadas de Viena.</p></li>
+      <li><time>18.01.1701</time><p><strong>Prusia se convierte en reino.</strong> El príncipe elector Federico se corona rey como Federico I, y Berlín pasa a ser la capital del Reino de Prusia.</p></li>
+      <li><time>1701–1708</time><p><strong>La Plaza de la Tolerancia y las iglesias gemelas.</strong> En el Gendarmenmarkt se levantan dos iglesias casi idénticas, una frente a otra: la Iglesia Francesa, de los hugonotes, y la Iglesia Alemana.</p></li>
+      <li><time>1740–1786</time><p><strong>Federico, el rey artista.</strong> Federico II el Grande toca la flauta, compone y escribe. Durante su reinado se construyen la ópera y la iglesia católica de Unter den Linden.</p></li>
+      <li><time>1742</time><p><strong>La ópera.</strong> La Ópera Estatal Unter den Linden, mandada construir por Federico II. Relación con Wagner: por precisar.</p></li>
+      <li><time>1747–1773</time><p><strong>La iglesia católica con forma de taza.</strong> La catedral de Santa Eduviges, la primera iglesia católica que se construye en Berlín tras la Reforma. Su cúpula recuerda a una taza boca abajo.</p></li>
+      <li><time>1791</time><p><strong>La Puerta de Brandeburgo.</strong> Corona la puerta una cuadriga guiada al principio por Eirene, diosa de la paz. En 1806 Napoleón se la lleva a París; cuando vuelve, en 1814, la figura se convierte en Victoria (la Niké romana), y la plaza que hay delante pasa a llamarse Pariser Platz, plaza de París, por la toma de París. La cruz de hierro que lleva Victoria la diseña Schinkel.</p></li>
+      <li><time>1810</time><p><strong>La Universidad Humboldt.</strong> Fundada por Wilhelm von Humboldt en un antiguo palacio de Unter den Linden, frente a la ópera. Allí enseñan Hegel y Einstein, y estudia Marx.</p></li>
+      <li class="eu"><div class="when"><time>1814–1815</time><span class="tag">Europa</span></div><p><strong>El Congreso de Viena y el Concierto de Europa.</strong> Tras la derrota de Napoleón, las grandes potencias (Austria, Prusia, Rusia y Reino Unido, a las que luego se suma Francia) rediseñan el mapa de Europa. Crean un sistema de seguridad colectiva para que ningún país vuelva a invadir a sus vecinos ni a intentar dominar el continente: la Santa Alianza y la Cuádruple Alianza.</p></li>
+      <li><time>1816–1830</time><p><strong>Schinkel, el arquitecto de las columnas.</strong> Karl Friedrich Schinkel, arquitecto prusiano, llena Berlín de edificios neoclásicos con columnas, como la Neue Wache o el Altes Museum (1830), el primer museo de la Isla de los Museos.</p></li>
+      <li><time>18.01.1871</time><p><strong>Prusia unifica Alemania.</strong> Hasta entonces Alemania no era un solo país, sino muchos estados; el más poderoso era el Reino de Prusia. Tras vencer a Francia, Prusia une a los estados alemanes en el Imperio alemán: el rey de Prusia, Guillermo I, pasa a ser emperador, y Berlín, la capital del nuevo imperio.</p></li>
+      <li class="eu"><div class="when"><time>1882–1907</time><span class="tag">Europa</span></div><p><strong>Europa en dos bloques.</strong> Las potencias se agrupan en dos alianzas enfrentadas: la Triple Alianza (Alemania, Austria-Hungría e Italia) y la Triple Entente (Reino Unido, Francia y Rusia).</p></li>
+      <li><time>1894–1905</time><p><strong>La catedral protestante.</strong> La catedral de Berlín (Berliner Dom), en la Isla de los Museos: el gran templo de una capital protestante.</p></li>
+      <li class="eu"><div class="when"><time>1900–1914</time><span class="tag">Europa</span></div><p><strong>El caldo de cultivo.</strong> Las grandes potencias viven en tensión constante. El nacionalismo crece en todos los países y cada potencia ambiciona más tierras, en Europa y en las colonias. A esto se suman países pequeños, como Serbia, que buscan crecer a costa de sus vecinos y no tienen interés en mantener el equilibrio ni la no agresión. Los Balcanes se convierten en el «polvorín de Europa».</p></li>
+      <li class="eu"><div class="when"><time>1912–1913</time><span class="tag">Europa</span></div><p><strong>Las guerras de los Balcanes.</strong> Serbia y sus vecinos expulsan al Imperio otomano de casi toda Europa y luego luchan entre ellos por el reparto. Serbia sale con el doble de territorio, y eso alarma a Austria-Hungría.</p></li>
+    </ol>
+    <div class="subblock">
+      <div class="subblock-head"><h3>Primera Guerra Mundial</h3><span class="mono">1914–1918</span></div>
+      <ol class="chrono">
+      <li class="eu"><div class="when"><time>28.06.1914</time><span class="tag">Europa</span></div><p><strong>El asesinato de Sarajevo.</strong> En Sarajevo, capital de Bosnia, que entonces pertenecía a Austria-Hungría, Gavrilo Princip, un joven nacionalista serbobosnio, mata al archiduque Francisco Fernando, heredero de Austria-Hungría. Su grupo contaba con el apoyo de la Mano Negra, una sociedad secreta de oficiales del ejército serbio. El sistema de alianzas arrastra a toda Europa a la Primera Guerra Mundial.</p></li>
+      <li class="eu"><div class="when"><time>07.1914</time><span class="tag">Europa</span></div><p><strong>La crisis de julio.</strong> Alemania anima a Austria-Hungría a ir a por Serbia y le promete su apoyo pase lo que pase (el «cheque en blanco»). Austria-Hungría declara la guerra a Serbia el 28 de julio. Rusia, a la que le interesan los Balcanes, sale en defensa de Serbia y moviliza su ejército.</p></li>
+      <li class="eu"><div class="when"><time>08.1914</time><span class="tag">Europa</span></div><p><strong>Estalla la guerra.</strong> Alemania declara la guerra a Rusia y a su aliada Francia. Para atacar a Francia invade Bélgica, un país neutral, y rompe así el tratado que garantizaba su neutralidad. Reino Unido entra en la guerra contra Alemania el 4 de agosto.</p></li>
+      <li class="eu"><div class="when"><time>1914–1918</time><span class="tag">Europa</span></div><p><strong>Lo que quería cada potencia.</strong> Todas tenían algo que ganar. Reino Unido, seguir siendo la mayor potencia naval. Francia, recuperar Alsacia y Lorena, perdidas ante Alemania en 1871. Alemania, atacar a Rusia antes de que completara su industrialización y se volviera demasiado fuerte. Rusia, dominar los Balcanes.</p></li>
+      <li class="eu"><div class="when"><time>26–30.08.1914</time><span class="tag">Europa</span></div><p><strong>La batalla de Tannenberg.</strong> En el frente oriental, cerca de la frontera rusa, Alemania derrota a un ejército ruso que había invadido Prusia Oriental.</p></li>
+      <li class="eu"><div class="when"><time>09.1914</time><span class="tag">Europa</span></div><p><strong>La batalla del Marne.</strong> Franceses y británicos frenan el avance alemán a las puertas de París. Alemania pierde la esperanza de una guerra rápida y empieza la guerra de trincheras.</p></li>
+      <li class="eu"><div class="when"><time>1914–1919</time><span class="tag">Europa</span></div><p><strong>El bloqueo naval británico.</strong> La flota británica corta la llegada de alimentos y materias primas a Alemania por mar. El hambre se extiende entre la población.</p></li>
+      <li class="eu"><div class="when"><time>02–12.1916</time><span class="tag">Europa</span></div><p><strong>La batalla de Verdún.</strong> Alemania ataca la fortaleza francesa de Verdún para desangrar al ejército francés. Tras diez meses, cientos de miles de muertos y heridos en los dos bandos y el frente casi en el mismo sitio.</p></li>
+      <li class="eu"><div class="when"><time>07–11.1916</time><span class="tag">Europa</span></div><p><strong>La batalla del Somme y los primeros tanques.</strong> Ofensiva británica y francesa con más de un millón de bajas. El 15 de septiembre los británicos usan tanques por primera vez en la historia.</p></li>
+      <li class="eu"><div class="when"><time>1917</time><span class="tag">Europa</span></div><p><strong>¿Quién se rompe antes?</strong> Tras tres años de guerra, todos los países están agotados. Se rompe Rusia: la revolución rusa derriba al zar y los bolcheviques la sacan de la guerra (paz de Brest-Litovsk, 1918). Ese mismo año entra Estados Unidos, del lado de Reino Unido y Francia.</p></li>
+      <li><time>09.11.1918</time><p><strong>Cae el Imperio.</strong> Con Alemania derrotada, el emperador Guillermo II abdica y Philipp Scheidemann proclama la república desde el Reichstag. Dos días después, el 11 de noviembre, se firma el armisticio que pone fin a la Primera Guerra Mundial.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="extras">
+    <div class="sheet"><div class="label">Lugares a explorar</div><p class="empty">Sin lugares todavía.</p></div>
+    <div class="sheet"><div class="label">Preguntas</div><p class="empty">Sin preguntas todavía.</p></div>
+  </div>
+  <nav class="pager" aria-label="Periodos">
+    <a href="#inicio"><span class="label">← Inicio</span><b style="color:var(--ink)">Barra de tiempo</b></a>
+    <a href="#entreguerras" class="p2"><span class="label">Siguiente →</span><b>II · Entreguerras</b></a>
+  </nav>
+</main>
+
+<!-- ═══════════════ II · ENTREGUERRAS ═══════════════ -->
+<main data-view="entreguerras" class="period p2" hidden>
+  <div class="p-head">
+    <div class="label">Periodo II · 1918–1939 <span class="status now">estudiando ahora</span></div>
+    <h1>Periodo de entreguerras</h1>
+    <p>De Versalles y la República de Weimar a la Noche de los Cristales Rotos.</p>
+  </div>
+  <div class="stack">
+    <div class="chrono-head"><div class="label">Cronología</div><div class="key"><span><i class="k-berlin"></i>Berlín</span><span><i class="k-eu"></i>Historia de Europa y del mundo</span></div></div>
+    <ol class="chrono">
+      <li class="eu"><div class="when"><time>28.06.1919</time><span class="tag">Europa</span></div><p><strong>El Tratado de Versalles.</strong> Alemania no participa en las negociaciones: le imponen las condiciones. Pierde alrededor del 13 % de su territorio, con Alsacia y Lorena, que vuelven a Francia, y una franja hacia el mar que pasa a Polonia. Pierde también todas sus colonias. Su ejército queda limitado a 100.000 soldados, sin aviación ni submarinos, y no puede tener tropas en Renania, junto a la frontera francesa. Tiene que aceptar la culpa de la guerra y pagar reparaciones enormes: en 1921 se fijan en 132.000 millones de marcos oro.</p></li>
+      <li><time>08.1919</time><p><strong>La República de Weimar.</strong> Primera democracia alemana. Su constitución se redacta en la ciudad de Weimar, lejos de un Berlín revuelto, pero la capital sigue siendo Berlín. Nace cargando con la firma de Versalles.</p></li>
+      <li class="eu"><div class="when"><time>10.1922</time><span class="tag">Europa</span></div><p><strong>Mussolini y el nacimiento del fascismo.</strong> En Italia, Benito Mussolini, fundador del fascismo, marcha sobre Roma con sus camisas negras y el rey le entrega el gobierno. En pocos años convierte Italia en una dictadura.</p></li>
+      <li class="eu"><div class="when"><time>1924–1929</time><span class="tag">Mundo</span></div><p><strong>El papel de Estados Unidos.</strong> Estados Unidos sale de la guerra como la gran potencia económica del mundo y como acreedor de Europa. Con el Plan Dawes (1924) presta dinero a Alemania para que pueda pagar las reparaciones a Francia y Reino Unido, que a su vez devuelven sus deudas a Estados Unidos. La economía europea pasa a depender de ese dinero.</p></li>
+      <li class="eu"><div class="when"><time>24.10.1929</time><span class="tag">Mundo</span></div><p><strong>El crac del 29.</strong> La Bolsa de Nueva York se hunde. Los bancos estadounidenses retiran sus préstamos de Europa y la crisis se extiende por todo el continente. Alemania, la más dependiente de ese dinero, es la que más sufre: en 1932 tiene unos 6 millones de parados.</p></li>
+      <li><time>1919–1933</time><p><strong>El caldo de cultivo en Alemania.</strong> Alemania está empobrecida, primero con la hiperinflación de 1923 y después con el crac del 29, y se siente humillada por Versalles. Muchos creen que el ejército no fue derrotado, sino traicionado desde dentro (la «puñalada por la espalda»). Hitler da voz a ese malestar: alimenta la nostalgia por la grandeza perdida, el nacionalismo y la idea del <em>Lebensraum</em>, el «espacio vital» que Alemania debía conquistar en el este. Culpa de todo a los comunistas y a los judíos. A todo esto se suman una economía que no levanta cabeza, ideas nacionalistas cada vez más fuertes y dos ideologías nuevas, el fascismo y el comunismo, que se odian entre sí y se enfrentan incluso en las calles.</p></li>
+      <li class="eu"><div class="when"><time>1931–1937</time><span class="tag">Mundo</span></div><p><strong>El imperialismo de Japón.</strong> Japón quiere un imperio en Asia y los recursos que no tiene. En 1931 invade Manchuria, en el norte de China, y en 1937 empieza una guerra total contra China.</p></li>
+      <li><time>10.05.1933</time><p><strong>La Plaza de la Intolerancia.</strong> Con Hitler ya en el poder, en la Opernplatz, la actual Bebelplatz, entre la ópera, la iglesia de Santa Eduviges y la universidad, los nazis queman miles de libros.</p></li>
+      <li><time>30.06–02.07.1934</time><p><strong>La Noche de los Cuchillos Largos.</strong> Hitler elimina a sus rivales. Las SA, la milicia del partido, con unos 3 millones de hombres, querían una «segunda revolución» y absorber al ejército, y el ejército y los empresarios les tenían miedo. Las SS y la Gestapo asesinan a su jefe, Ernst Röhm, y a la cúpula de las SA, y aprovechan para matar a otros enemigos, como el excanciller Kurt von Schleicher. Mueren al menos 85 personas. En Berlín, muchos son fusilados en el cuartel de Lichterfelde, y el nazi Gregor Strasser muere en la sede de la Gestapo, donde hoy está la Topographie des Terrors. Las SS pasan a ser la organización más poderosa del régimen y, cuando muere Hindenburg el 2 de agosto, Hitler se proclama Führer y el ejército le jura lealtad a él personalmente.</p></li>
+      <li><time>1935</time><p><strong>La «raza aria» y el odio a los judíos.</strong> Hitler insiste en la idea de una raza aria pura y superior y presenta a los judíos como el enemigo que la contamina. En 1935 las Leyes de Núremberg convierten ese odio en ley: los judíos pierden la ciudadanía alemana y se les prohíbe casarse con no judíos.</p></li>
+      <li class="eu"><div class="when"><time>1936–1940</time><span class="tag">Europa</span></div><p><strong>Italia, Alemania y Japón se alían.</strong> En 1936 Mussolini y Hitler forman el Eje Roma-Berlín y Alemania firma con Japón un pacto contra el comunismo, al que Italia se une en 1937. En 1939 Italia y Alemania firman el Pacto de Acero, y en 1940 los tres sellan su alianza con el Pacto Tripartito.</p></li>
+      <li class="eu"><div class="when"><time>1938–1939</time><span class="tag">Europa</span></div><p><strong>El Lebensraum en marcha.</strong> Hitler empieza a conquistar el «espacio vital» que quiere para Alemania, anexionando territorios uno tras otro. En marzo de 1938, Austria (el <em>Anschluss</em>). En octubre de 1938, los Sudetes, la región de Checoslovaquia con población alemana: Reino Unido y Francia lo aceptan en el Pacto de Múnich con la esperanza de evitar la guerra. En marzo de 1939 ocupa el resto de Chequia.</p></li>
+      <li><time>09–10.11.1938</time><p><strong>La Noche de los Cristales Rotos.</strong> Los nazis organizan un pogromo en toda Alemania: queman sinagogas, destrozan comercios judíos (los cristales rotos que dan nombre a la noche) y envían a unos 30.000 hombres judíos a campos de concentración, muchos berlineses a Sachsenhausen. En Berlín, las SA incendian la Nueva Sinagoga de la Oranienburger Straße, pero el jefe de la comisaría del barrio, Wilhelm Krützfeld, echa a los asaltantes y hace que los bomberos apaguen el fuego.</p></li>
+    </ol>
+  </div>
+  <div class="extras">
+    <div class="sheet"><div class="label">Lugares a explorar</div><p class="empty">Sin lugares todavía.</p></div>
+    <div class="sheet"><div class="label">Preguntas</div><p class="empty">Sin preguntas todavía.</p></div>
+  </div>
+  <nav class="pager" aria-label="Periodos">
+    <a href="#antes-y-primera-guerra" class="p1"><span class="label">← Anterior</span><b>I · Hasta 1918</b></a>
+    <a href="#segunda-guerra" class="p3"><span class="label">Siguiente →</span><b>III · Segunda Guerra Mundial</b></a>
+  </nav>
+</main>
+
+<!-- ═══════════════ III · SEGUNDA GUERRA MUNDIAL ═══════════════ -->
+<main data-view="segunda-guerra" class="period p3" hidden>
+  <div class="p-head">
+    <div class="label">Periodo III · 1939–1945 <span class="status">próximamente</span></div>
+    <h1>Segunda Guerra Mundial</h1>
+  </div>
+  <div class="stack">
+    <div class="chrono-head"><div class="label">Cronología</div><div class="key"><span><i class="k-berlin"></i>Berlín</span><span><i class="k-eu"></i>Historia de Europa y del mundo</span></div></div>
+    <ol class="chrono"></ol>
+    <p class="empty">Todavía no hay fechas. Se irán añadiendo a medida que investiguemos.</p>
+  </div>
+  <div class="extras">
+    <div class="sheet"><div class="label">Lugares a explorar</div>
+      <ul><li><b>Topographie des Terrors</b><span class="mono">Niederkirchnerstraße 8 · Kreuzberg</span>Donde estuvieron las sedes de la Gestapo y las SS.</li></ul>
+    </div>
+    <div class="sheet"><div class="label">Preguntas</div><p class="empty">Sin preguntas todavía.</p></div>
+  </div>
+  <nav class="pager" aria-label="Periodos">
+    <a href="#entreguerras" class="p2"><span class="label">← Anterior</span><b>II · Entreguerras</b></a>
+    <a href="#guerra-fria" class="p4"><span class="label">Siguiente →</span><b>IV · Guerra Fría</b></a>
+  </nav>
+</main>
+
+<!-- ═══════════════ IV · GUERRA FRÍA ═══════════════ -->
+<main data-view="guerra-fria" class="period p4" hidden>
+  <div class="p-head">
+    <div class="label">Periodo IV · 1945–1989 <span class="status">próximamente</span></div>
+    <h1>Guerra Fría</h1>
+  </div>
+  <div class="stack">
+    <div class="chrono-head"><div class="label">Cronología</div><div class="key"><span><i class="k-berlin"></i>Berlín</span><span><i class="k-eu"></i>Historia de Europa y del mundo</span></div></div>
+    <ol class="chrono">
+      <li><time>1950</time><p><strong>Derriban el palacio real.</strong> La RDA demuele el palacio de los Hohenzollern, dañado en la guerra.</p></li>
+      <li><time>1973–1976</time><p><strong>El Palacio de la República.</strong> En su lugar, la RDA construye el Palacio de la República, sede de su parlamento.</p></li>
+    </ol>
+  </div>
+  <div class="extras">
+    <div class="sheet"><div class="label">Lugares a explorar</div><p class="empty">Sin lugares todavía.</p></div>
+    <div class="sheet"><div class="label">Preguntas</div><p class="empty">Sin preguntas todavía.</p></div>
+  </div>
+  <nav class="pager" aria-label="Periodos">
+    <a href="#segunda-guerra" class="p3"><span class="label">← Anterior</span><b>III · Segunda Guerra Mundial</b></a>
+    <a href="#actualidad" class="p5"><span class="label">Siguiente →</span><b>V · Actualidad</b></a>
+  </nav>
+</main>
+
+<!-- ═══════════════ V · ACTUALIDAD ═══════════════ -->
+<main data-view="actualidad" class="period p5" hidden>
+  <div class="p-head">
+    <div class="label">Periodo V · 1989–hoy</div>
+    <h1>Actualidad</h1>
+  </div>
+  <div class="stack">
+    <div class="chrono-head"><div class="label">Cronología</div><div class="key"><span><i class="k-berlin"></i>Berlín</span><span><i class="k-eu"></i>Historia de Europa y del mundo</span></div></div>
+    <ol class="chrono">
+      <li><time>25.12.1989</time><p><strong>La Oda a la Libertad.</strong> Semanas después de la caída del Muro, Leonard Bernstein dirige la Novena de Beethoven en el Konzerthaus de la Plaza de la Tolerancia (Gendarmenmarkt), con músicos de las dos Alemanias y de las cuatro potencias aliadas. En el coro final cambia «Freude» (alegría) por «Freiheit» (libertad).</p></li>
+      <li><time>1993</time><p><strong>Memorial a las víctimas de la guerra.</strong> La Neue Wache de Schinkel, en Unter den Linden, se convierte en el memorial central de Alemania a las víctimas de la guerra y la tiranía. En el centro, bajo una abertura en el techo por la que entran la lluvia y la nieve, hay una ampliación de la escultura <em>Madre con su hijo muerto</em>, de Käthe Kollwitz.</p></li>
+      <li><time>1995</time><p><strong>Memorial de la quema de libros.</strong> En la Bebelplatz, <em>Biblioteca</em> de Micha Ullman: una ventana de cristal en el suelo deja ver estanterías vacías con sitio para unos 20.000 libros, más o menos los que se quemaron. Al lado, una cita de Heine de 1821: «Donde se queman libros, se acaba quemando también a personas».</p></li>
+      <li><time>1999</time><p><strong>La Isla de los Museos, Patrimonio de la Humanidad.</strong></p></li>
+      <li><time>2013–2020</time><p><strong>Vuelve el palacio real.</strong> Tras derribar el Palacio de la República (2006–2008), se reconstruye el palacio con sus fachadas barrocas. Abre en 2020 como Humboldt Forum.</p></li>
+    </ol>
+  </div>
+  <div class="extras">
+    <div class="sheet"><div class="label">Lugares a explorar</div><p class="empty">Sin lugares todavía.</p></div>
+    <div class="sheet"><div class="label">Preguntas</div><p class="empty">Sin preguntas todavía.</p></div>
+  </div>
+  <nav class="pager" aria-label="Periodos">
+    <a href="#guerra-fria" class="p4"><span class="label">← Anterior</span><b>IV · Guerra Fría</b></a>
+    <a href="#inicio"><span class="label">Volver →</span><b style="color:var(--ink)">Inicio</b></a>
+  </nav>
+</main>
+
+<footer>Cuaderno vivo: se actualiza en cada sesión de investigación.</footer>
+
+</div>
+
+<script>
+(function () {
+  var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  var links = document.querySelectorAll('[data-link]');
+
+  // Cuenta las entradas de cada periodo para la barra de tiempo
+  views.forEach(function (v) {
+    var el = document.querySelector('[data-count="' + v.dataset.view + '"]');
+    if (!el) return;
+    var n = v.querySelectorAll('.chrono > li').length;
+    el.textContent = n === 0 ? 'Sin entradas todavía' : n + (n === 1 ? ' entrada' : ' entradas');
+  });
+
+  var current = null;
+  function show() {
+    var name = location.hash.replace('#', '');
+    var target = views.filter(function (v) { return v.dataset.view === name; })[0] || views[0];
+    views.forEach(function (v) { v.hidden = v !== target; });
+    Array.prototype.forEach.call(links, function (a) {
+      if (a.dataset.link === target.dataset.view) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (current && current !== target) window.scrollTo(0, 0);
+    current = target;
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
