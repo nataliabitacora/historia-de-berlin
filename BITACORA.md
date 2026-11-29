@@ -204,7 +204,7 @@ Estas reglas las fijó el usuario y son la base del proyecto.
   2. Un culpable para ganar votos: el armisticio y la banca internacional, según los nazis.
   3. La clave: una respuesta simple a un problema complejo.
   4. Los pilares de la ideología nazi: el nacionalismo con el *Lebensraum* y la lucha biológica entre razas.
-  5. Ya en el poder, un enemigo permanente: para echarle la culpa de todo, para justificar el totalitarismo y para justificar la guerra como autodefensa.
+  5. Ya en el poder, un enemigo permanente: para echarle la culpa de todo, para justificar el totalitarismo, para justificar la guerra como autodefensa y para unir al pueblo en un odio común en torno al partido.
   6. El negocio del odio: las expropiaciones y el rearme.
 - **El cómo** está vacío, con un aviso de que se verá en la próxima parte.
 
