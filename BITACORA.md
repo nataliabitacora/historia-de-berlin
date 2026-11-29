@@ -223,3 +223,16 @@ Estas reglas las fijó el usuario y son la base del proyecto.
   3. La palabra «arianización».
   4. Cómo se financió de verdad el rearme.
   5. El salto electoral del NSDAP: 2,6 % (1928), 18,3 % (1930) y 37,3 % (julio de 1932).
+
+### Reordenación de «El porqué»
+- Hay dos puntos que cambiaron de nombre y se movieron juntos al principio del apartado:
+  - «Ya en el poder: un enemigo permanente» pasó a llamarse **«En qué se beneficiaban los nazis»**.
+  - «Visto desde la clase media y el pueblo» pasó a llamarse **«POV clase media y pueblo alemán»**.
+- **Orden actual:**
+  1. En qué se beneficiaban los nazis.
+  2. POV clase media y pueblo alemán.
+  3. Unas ideas que venían de antes.
+  4. Un culpable para ganar votos.
+  5. La clave.
+  6. Los pilares de la ideología nazi.
+  7. El negocio del odio.
