@@ -206,12 +206,14 @@ Estas reglas las fijó el usuario y son la base del proyecto.
   4. Los pilares de la ideología nazi: el nacionalismo con el *Lebensraum* y la lucha biológica entre razas.
   5. Ya en el poder, un enemigo permanente: para echarle la culpa de todo, para justificar el totalitarismo, para justificar la guerra como autodefensa y para unir al pueblo en un odio común en torno al partido.
   6. El negocio del odio: las expropiaciones y el rearme.
+  7. Visto desde la clase media y el pueblo. Querían vivir bien, pero Weimar fue un caldo de cultivo: humillación, deuda y empobrecimiento, inflación, paro, asfixia y decadencia. El crac del 29 lo agravó y crecieron los extremistas. Los fascistas prometieron recuperar el nivel de vida y vendieron el antisemitismo como respuesta simple. La gente lo aceptó por ser lo más fácil: una respuesta simple, un culpable y un enemigo común. El odio escaló poco a poco hasta la idea de eliminar a los judíos, y con él llegó la aceptación del totalitarismo y de la guerra como autodefensa.
 - **El cómo** está vacío, con un aviso de que se verá en la próxima parte.
 
 ### Correcciones hechas al escribir
 - El usuario lo llamó «propaganda judía». Se tituló «propaganda antisemita», porque era propaganda contra los judíos.
 - Los grupos antisemitas no eran del romanticismo en sí, que es de principios del siglo XIX. Eran del movimiento *völkisch*, posterior, que bebía del nacionalismo romántico.
 - Se escribió *Lebensraum*, no «Liebesraum».
+- Los partidos extremistas no surgieron con el crac del 29, ya existían: el KPD desde 1918-1919 y el NSDAP desde 1920. Con la crisis crecieron, y así se escribió.
 
 ### Pendiente
 - Continuar con «El cómo»: las medidas graduales para deshumanizar a los judíos.
@@ -220,3 +222,4 @@ Estas reglas las fijó el usuario y son la base del proyecto.
   2. La multa de 1.000 millones de marcos tras la Noche de los Cristales Rotos.
   3. La palabra «arianización».
   4. Cómo se financió de verdad el rearme.
+  5. El salto electoral del NSDAP: 2,6 % (1928), 18,3 % (1930) y 37,3 % (julio de 1932).
