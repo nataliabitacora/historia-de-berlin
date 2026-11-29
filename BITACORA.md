@@ -236,3 +236,4 @@ Estas reglas las fijó el usuario y son la base del proyecto.
   5. La clave.
   6. Los pilares de la ideología nazi.
   7. El negocio del odio.
+- Al final de «POV clase media y pueblo alemán» se añadió: «Al final, el pueblo alemán compra la solución que le ofrecen los nazis para recuperar su calidad de vida».
